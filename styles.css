@@ -138,8 +138,10 @@ button {
 .star::before {
   width: var(--size);
   height: var(--size);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   background: var(--color);
   box-shadow: 0 0 var(--glow) color-mix(in srgb, var(--color), transparent 9%), 0 0 calc(var(--glow) * 2.8) color-mix(in srgb, var(--color), transparent 72%);
+  filter: drop-shadow(0 0 var(--glow) color-mix(in srgb, var(--color), transparent 15%));
   animation: star-pulse var(--pulse) ease-in-out var(--delay) infinite alternate;
 }
 
@@ -669,6 +671,17 @@ button {
   letter-spacing: .06em;
   cursor: pointer;
   transition: border-color 250ms ease, background 250ms ease;
+}
+
+.next-button.is-wiggling {
+  animation: next-button-wiggle 300ms ease-in-out;
+}
+
+@keyframes next-button-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(-2deg); }
+  75% { transform: rotate(1deg); }
 }
 
 .next-button:hover,

@@ -33,18 +33,18 @@ const reasons = [
   },
   {
     title: "You make the future feel bright.",
-    message: "Not because we know exactly what will happen, but because I get to imagine it with you in it."
+    message: "Not because we know exactly what will happen but because I get to imagine it with you in it."
   },
   {
-    title: "You are wonderfully, entirely you.",
-    message: "Your way of seeing things, your little habits, your particular way of chatting to me — none of it could ever be mimicked by anyone else."
+    title: "You are you!",
+    message: "i love everything about you cause zane you are the most unique beautiful girl ever"
   },
   {
     title: "Your willingness to change for me ",
     message: " your determination to make me happy and to make our relationship better is one of the most beautiful things about you. you are willing to change for me and i love you for it "
   },
   {
-    title: "You bring calm to my chaos.",
+    title: "You bring calm to my uncalm life",
     message: "You fix everything always. Sometimes just getting a text from you makes everything stop choking me "
   },
   {
@@ -53,7 +53,7 @@ const reasons = [
   },
   {
     title: "You believe when i can't.",
-    message: "believe in the me who believesin you!"
+    message: "believe in the me who believes in you!"
   },
   {
     title: "You make time speed upp.",
@@ -61,22 +61,22 @@ const reasons = [
   },
   {
     title: "You make me want to be more thoughtful.",
-    message: "Loving you makes me pay closer attention — to my words, to the world and to all the ways I can show up for you."
+    message: "Loving you makes me want to be more thoughtful and be a better bf for you!"
   },
   {
     title: "You are a safe place for my truth.",
     message: "I can bring you the odd kinks, the big hopes, the worries. Thank you for making honesty feel welcome."
   },
   {
-    title: "Your happiness is infectious.",
+    title: "Your happiness is mine",
     message: "When something delights you rehgardless of how i feel i also feel it."
   },
   {
-    title: "You make even silence feel close.",
-    message: "We do not have to fill every pause. Being beside you, with nothing to prove and nowhere to rush, is a kind of happiness all on its own."
+    title: "You make even the most mundane things special.",
+    message: "the most regular thiings that we do together stays in my mind like glue ."
   },
   {
-    title: "You keep choosing wonder.",
+    title: "You keep choosing to fight.",
     message: "Even after long days, you still find reasons to be curious. That spark in you reminds me that there is always more to discover."
   },
   {
@@ -244,11 +244,11 @@ function createStars() {
     star.className = isCenter ? "star is-center" : "star";
     star.style.setProperty("--x", `${x}%`);
     star.style.setProperty("--y", `${y}%`);
-    star.style.setProperty("--size", isCenter ? "27px" : `${8 + ((index * 7) % 9)}px`);
-    star.style.setProperty("--glow", isCenter ? "22px" : `${8 + ((index * 3) % 10)}px`);
+    star.style.setProperty("--size", isCenter ? "40px" : `${8 + ((index * 7) % 9)}px`);
+    star.style.setProperty("--glow", isCenter ? "32px" : `${8 + ((index * 3) % 10)}px`);
     star.style.setProperty("--pulse", `${1.8 + (index % 6) * 0.38}s`);
     star.style.setProperty("--delay", `${-((index * 5) % 21) / 10}s`);
-    star.style.setProperty("--color", isCenter ? "#ffe4af" : palette[(index * 3) % palette.length]);
+    star.style.setProperty("--color", isCenter ? "#fff" : palette[(index * 3) % palette.length]);
     star.setAttribute("aria-label", `Discover reason ${index + 1}: ${reason.title}`);
     star.innerHTML = `<span class="star-label">${isCenter ? "the heart of it all" : "a little reason"}</span>`;
     star.addEventListener("click", () => openMessage(index));
@@ -379,6 +379,9 @@ document.querySelector("#explore-button").addEventListener("click", () => {
 document.querySelector("#backdrop").addEventListener("click", closeMessage);
 closeMessageButton.addEventListener("click", closeMessage);
 nextButton.addEventListener("click", () => {
+  nextButton.classList.remove("is-wiggling");
+  void nextButton.offsetWidth;
+  nextButton.classList.add("is-wiggling");
   const nextIndex = findNextUndiscovered();
   if (nextIndex !== -1) showMessage(nextIndex);
 });
